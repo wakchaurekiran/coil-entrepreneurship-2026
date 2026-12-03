@@ -111,6 +111,23 @@ td.num,th.num{text-align:center;font-variant-numeric:tabular-nums}
 .members .spec{display:block;font-size:12px;color:var(--muted)}
 .members li.hit{background:var(--saffron-soft)}
 .tcopy{justify-self:start}
+/* slack integration & collaboration guide */
+.hub-panel{background:var(--surface);border:1px solid var(--line);border-top:3px solid var(--accent);border-radius:10px;padding:22px 24px;display:grid;gap:16px}
+.hub-head{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.hub-badge{display:inline-flex;align-items:center;gap:6px;background:var(--accent-soft);color:var(--accent);font-weight:700;font-size:12px;padding:4px 10px;border-radius:99px;text-transform:uppercase;letter-spacing:.05em}
+.hub-actions{display:flex;flex-wrap:wrap;gap:10px}
+.btn-slack{display:inline-flex;align-items:center;gap:7px;font:600 14px var(--body);padding:8px 14px;border-radius:7px;border:1px solid var(--accent);background:var(--accent);color:var(--surface);text-decoration:none;cursor:pointer;transition:opacity .15s ease}
+.btn-slack:hover{opacity:.9}
+.btn-slack.secondary{background:var(--surface);color:var(--accent)}
+.btn-slack.secondary:hover{background:var(--accent-soft)}
+.slack-notice{background:var(--saffron-soft);border-left:3px solid var(--saffron);border-radius:6px;padding:10px 14px;font-size:14px;color:var(--ink)}
+.team-actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding-top:4px}
+.team-actions .btn-slack{padding:6px 12px;font-size:13px}
+.steps-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
+.step-card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px 16px;display:flex;gap:12px;align-items:flex-start}
+.step-num{flex:0 0 28px;height:28px;border-radius:50%;background:var(--accent-soft);color:var(--accent);font-family:var(--display);font-weight:700;font-size:14px;display:grid;place-items:center}
+.step-card h4{margin:0 0 2px;font-size:15px;font-family:var(--display)}
+.step-card p{margin:0;font-size:13px;color:var(--muted)}
 .hidden{display:none!important}
 footer{padding:40px 0 60px;color:var(--muted);font-size:14px}
 @media (max-width:640px){
@@ -137,7 +154,7 @@ footer{padding:40px 0 60px;color:var(--muted);font-size:14px}
 </header>
 <nav class="tabs" aria-label="Sections">
   <div class="wrap">
-    <a href="#overview">Overview</a><a href="#schedule">Schedule &amp; links</a><a href="#assessment">Deliverables</a><a href="#teams">Teams</a><a href="#balance">Team balance</a><a href="#notes">Student notes</a>
+    <a href="#overview">Overview</a><a href="#collaboration-hub">Slack Hub</a><a href="#collaboration-guide">Collaboration Guide</a><a href="#schedule">Schedule &amp; links</a><a href="#assessment">Deliverables</a><a href="#teams">Teams</a><a href="#balance">Team balance</a><a href="#notes">Student notes</a>
   </div>
 </nav>
 
@@ -165,6 +182,53 @@ footer{padding:40px 0 60px;color:var(--muted);font-size:14px}
       <h3>Participating institutions</h3>
       <div id="inst-list" style="margin-top:8px"></div>
     </div>
+  </div>
+</section>
+
+<section id="collaboration-hub">
+  <div class="sec-head">
+    <h2>International Collaboration Hub</h2>
+    <p>Connect with your international teammates, exchange ideas, validate solutions and build your startup together.</p>
+  </div>
+  <div class="hub-panel">
+    <div class="hub-head">
+      <span class="hub-badge">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5.042 15.165a2.528 2.528 0 0 1-2.52 2.523A2.528 2.528 0 0 1 0 15.165a2.527 2.527 0 0 1 2.522-2.52h2.52v2.52zm1.271 0a2.527 2.527 0 0 1 2.521-2.52 2.527 2.527 0 0 1 2.521 2.52v6.313A2.528 2.528 0 0 1 8.834 24a2.528 2.528 0 0 1-2.521-2.522v-6.313zM8.834 5.042a2.528 2.528 0 0 1-2.521-2.52A2.528 2.528 0 0 1 8.834 0a2.528 2.528 0 0 1 2.521 2.522v2.52H8.834zm0 1.271a2.528 2.528 0 0 1 2.521 2.521 2.528 2.528 0 0 1-2.521 2.521H2.522A2.528 2.528 0 0 1 0 8.834a2.528 2.528 0 0 1 2.522-2.521h6.312zm10.122 2.521a2.528 2.528 0 0 1 2.522-2.521A2.528 2.528 0 0 1 24 8.834a2.528 2.528 0 0 1-2.522 2.521h-2.522V8.834zm-1.268 0a2.528 2.528 0 0 1-2.523 2.521 2.527 2.527 0 0 1-2.52-2.521V2.522A2.527 2.527 0 0 1 15.165 0a2.528 2.528 0 0 1 2.523 2.522v6.312zm-2.523 10.122a2.528 2.528 0 0 1 2.523 2.522A2.528 2.528 0 0 1 15.165 24a2.527 2.527 0 0 1-2.52-2.522v-2.522h2.52zm0-1.268a2.527 2.527 0 0 1-2.52-2.523 2.526 2.526 0 0 1 2.52-2.52h6.313A2.527 2.527 0 0 1 24 15.165a2.528 2.528 0 0 1-2.522 2.523h-6.313z"/></svg>
+        COIL Slack Workspace
+      </span>
+      <span style="font-size:14px;color:var(--muted)">Primary platform for cross-border team communication</span>
+    </div>
+    <div class="hub-actions">
+      <a class="btn-slack" href="https://app.slack.com/client/T0CNN86K6AK" target="_blank" rel="noopener noreferrer">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5.042 15.165a2.528 2.528 0 0 1-2.52 2.523A2.528 2.528 0 0 1 0 15.165a2.527 2.527 0 0 1 2.522-2.52h2.52v2.52zm1.271 0a2.527 2.527 0 0 1 2.521-2.52 2.527 2.527 0 0 1 2.521 2.52v6.313A2.528 2.528 0 0 1 8.834 24a2.528 2.528 0 0 1-2.521-2.522v-6.313zM8.834 5.042a2.528 2.528 0 0 1-2.521-2.52A2.528 2.528 0 0 1 8.834 0a2.528 2.528 0 0 1 2.521 2.522v2.52H8.834zm0 1.271a2.528 2.528 0 0 1 2.521 2.521 2.528 2.528 0 0 1-2.521 2.521H2.522A2.528 2.528 0 0 1 0 8.834a2.528 2.528 0 0 1 2.522-2.521h6.312zm10.122 2.521a2.528 2.528 0 0 1 2.522-2.521A2.528 2.528 0 0 1 24 8.834a2.528 2.528 0 0 1-2.522 2.521h-2.522V8.834zm-1.268 0a2.528 2.528 0 0 1-2.523 2.521 2.527 2.527 0 0 1-2.52-2.521V2.522A2.527 2.527 0 0 1 15.165 0a2.528 2.528 0 0 1 2.523 2.522v6.312zm-2.523 10.122a2.528 2.528 0 0 1 2.523 2.522A2.528 2.528 0 0 1 15.165 24a2.527 2.527 0 0 1-2.52-2.522v-2.522h2.52zm0-1.268a2.527 2.527 0 0 1-2.52-2.523 2.526 2.526 0 0 1 2.52-2.52h6.313A2.527 2.527 0 0 1 24 15.165a2.528 2.528 0 0 1-2.522 2.523h-6.313z"/></svg>
+        Join COIL Slack Workspace
+      </a>
+      <a class="btn-slack secondary" href="https://app.slack.com/client/T0CNN86K6AK/C0CNXDQCHFD" target="_blank" rel="noopener noreferrer">Programme Announcements</a>
+      <a class="btn-slack secondary" href="https://app.slack.com/client/T0CNN86K6AK/C0CP3FEEAKU" target="_blank" rel="noopener noreferrer">Entrepreneurship Resources</a>
+      <a class="btn-slack secondary" href="https://app.slack.com/client/T0CNN86K6AK/C0CNXE96D5H" target="_blank" rel="noopener noreferrer">Connect with Mentors</a>
+    </div>
+    <div class="slack-notice">
+      <strong>Access Note:</strong> Students must first accept their Slack workspace invitation (sent to their registered email address) and be authorised group members before accessing their private group channel (<span class="code">#coil-group-XX</span>).
+    </div>
+  </div>
+</section>
+
+<section id="collaboration-guide">
+  <div class="sec-head">
+    <h2>How to Collaborate with Your International Team</h2>
+    <p>Use Slack as your primary communication platform for daily group coordination, document sharing, idea validation, and pitch preparation.</p>
+  </div>
+  <div class="steps-grid">
+    <div class="step-card"><div class="step-num">1</div><div><h4>Accept your Slack invitation</h4><p>Check your registered email inbox and accept the COIL Slack workspace invite.</p></div></div>
+    <div class="step-card"><div class="step-num">2</div><div><h4>Sign in with your registered email</h4><p>Log in on desktop or mobile using the exact email from your programme registration.</p></div></div>
+    <div class="step-card"><div class="step-num">3</div><div><h4>Open your assigned group channel</h4><p>Navigate to your private <span class="code">#coil-group-XX</span> channel or use the team card link below.</p></div></div>
+    <div class="step-card"><div class="step-num">4</div><div><h4>Introduce yourself to teammates</h4><p>Share your name, university, country, and technical or business interests.</p></div></div>
+    <div class="step-card"><div class="step-num">5</div><div><h4>Identify a real-world problem</h4><p>Brainstorm cross-border challenges and select a high-impact problem statement.</p></div></div>
+    <div class="step-card"><div class="step-num">6</div><div><h4>Customer discovery &amp; validation</h4><p>Interview target users across Oman, the Philippines, and India to validate demand.</p></div></div>
+    <div class="step-card"><div class="step-num">7</div><div><h4>Develop Business Model Canvas</h4><p>Co-author your 9-block BMC, value proposition, and revenue model in Slack.</p></div></div>
+    <div class="step-card"><div class="step-num">8</div><div><h4>Collaborate on prototyping</h4><p>Combine engineering, IT, and business skills to build and test your prototype.</p></div></div>
+    <div class="step-card"><div class="step-num">9</div><div><h4>Prepare your final pitch</h4><p>Design your 10-slide investor deck and rehearse your 7-minute live showcase.</p></div></div>
+    <div class="step-card"><div class="step-num">10</div><div><h4>Submit programme deliverables</h4><p>Upload weekly team outputs to the shared Google Drive folder on time.</p></div></div>
   </div>
 </section>
 
@@ -236,6 +300,30 @@ const INST = {
   "IA School of Management Studies":{c:"IASMS",k:"in"}
 };
 const COUNTRY = {ph:"Philippines",om:"Oman",in:"India"};
+const SLACK_GROUP_URLS = {
+  1:"https://app.slack.com/client/T0CNN86K6AK/C0CP5HZP15F",
+  2:"https://app.slack.com/client/T0CNN86K6AK/C0CP5J4V6QH",
+  3:"https://app.slack.com/client/T0CNN86K6AK/C0CNNADDT2T",
+  4:"https://app.slack.com/client/T0CNN86K6AK/C0CPY391XUG",
+  5:"https://app.slack.com/client/T0CNN86K6AK/C0CNNAFHSF9",
+  6:"https://app.slack.com/client/T0CNN86K6AK/C0CNXF6NBFD",
+  7:"https://app.slack.com/client/T0CNN86K6AK/C0CNXF9K2N7",
+  8:"https://app.slack.com/client/T0CNN86K6AK/C0CPY3NBN5N",
+  9:"https://app.slack.com/client/T0CNN86K6AK/C0CNYDNDLNR",
+  10:"https://app.slack.com/client/T0CNN86K6AK/C0CP3GY92HY",
+  11:"https://app.slack.com/client/T0CNN86K6AK/C0CNNB8GEA3",
+  12:"https://app.slack.com/client/T0CNN86K6AK/C0CNXFVQ2FM",
+  13:"https://app.slack.com/client/T0CNN86K6AK/C0CP1PP7VEJ",
+  14:"https://app.slack.com/client/T0CNN86K6AK/C0CPY4BAXFA",
+  15:"https://app.slack.com/client/T0CNN86K6AK/C0CP1PWBYPQ",
+  16:"https://app.slack.com/client/T0CNN86K6AK/C0CPY4JJ0PJ",
+  17:"https://app.slack.com/client/T0CNN86K6AK/C0CPY4NE9BJ",
+  18:"https://app.slack.com/client/T0CNN86K6AK/C0CNNC18WDV",
+  19:"https://app.slack.com/client/T0CNN86K6AK/C0CP5L3AC4R",
+  20:"https://app.slack.com/client/T0CNN86K6AK/C0CNXGU46EP",
+  21:"https://app.slack.com/client/T0CNN86K6AK/C0CNXGXBG9H",
+  22:"https://app.slack.com/client/T0CNN86K6AK/C0CP3JE1ASE"
+};
 const WEEKS = [
  {d:"2026-11-17",stage:"Connect",title:"Orientation, Interdisciplinary Integration & Ideation",
   lecture:"Where Tech Meets Market: Cross-Border Ideation & the SCAMPER method",
@@ -332,7 +420,10 @@ function renderTeams(){
       <div><div class="mix" aria-hidden="true">${["ph","om","in"].map(k=>`<span style="width:${cc[k]/n*100}%;background:var(--${k})"></span>`).join("")}</div>
       <div class="mixlabel" style="margin-top:4px">Philippines ${cc.ph} · Oman ${cc.om} · India ${cc.in}</div></div>
       <ol class="members">${t.m.map((p,i)=>{const hit=(q&&p.n.toLowerCase().includes(q))||(fi&&p.i===fi);return `<li class="${hit?"hit":""}"><span class="idx">${i+1}</span><span>${esc(p.n)}${p.s!=="Not specified"?`<span class="spec">${esc(p.s)}</span>`:""}</span>${instBadge(p.i)}</li>`}).join("")}</ol>
-      <button class="btn ghost tcopy" type="button" data-copy="${esc(copy)}">Copy team list</button>
+      <div class="team-actions">
+        <a class="btn-slack" href="${SLACK_GROUP_URLS[t.no]}" target="_blank" rel="noopener noreferrer" title="Requires accepted Slack invitation &amp; group membership">Connect with Your Team on Slack</a>
+        <button class="btn ghost tcopy" type="button" data-copy="${esc(copy)}">Copy team list</button>
+      </div>
     </article>`;
   }).join("");
   document.getElementById("count").textContent=`Showing ${shown} of ${TEAMS.length} teams`;
